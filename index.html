@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda de Contactos Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    Aplicación principal de agenda.
+    Incluye tema claro/oscuro, formulario avanzado y listado de contactos.
+  -->
+  <main class="agenda-app">
+    <header class="app-header">
+      <div>
+        <p class="kicker">Gestión avanzada</p>
+        <h1>Agenda de Contactos</h1>
+        <p class="subtitle">Registro completo con validación telefónica por país y alertas modernas.</p>
+      </div>
+
+      <!-- Botón que alterna entre tema claro y oscuro -->
+      <button id="themeToggle" class="btn ghost" type="button" aria-label="Cambiar tema">Modo oscuro</button>
+    </header>
+
+    <section class="layout-grid">
+      <article class="panel form-panel">
+        <div class="panel-title">
+          <h2 id="formTitle">Registrar contacto</h2>
+          <p id="formHint" class="panel-hint">Completa los campos para agregar un nuevo contacto.</p>
+        </div>
+
+        <!--
+          Formulario con 10+ campos.
+          Se usa para crear y editar según el estado actual de la agenda.
+        -->
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="field-grid two-col">
+            <div>
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" maxlength="50" required />
+            </div>
+
+            <div>
+              <label for="apellido">Apellido</label>
+              <input id="apellido" name="apellido" type="text" maxlength="50" required />
+            </div>
+          </div>
+
+          <div class="field-grid two-col">
+            <div>
+              <label for="pais">País</label>
+              <select id="pais" name="pais" required></select>
+            </div>
+
+            <div>
+              <label for="telefono">Número telefónico</label>
+              <input id="telefono" name="telefono" type="text" inputmode="numeric" maxlength="10" required />
+              <small id="phoneHelp" class="help-text"></small>
+            </div>
+          </div>
+
+          <div class="field-grid two-col">
+            <div>
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" maxlength="100" required />
+            </div>
+
+            <div>
+              <label for="empresa">Empresa</label>
+              <input id="empresa" name="empresa" type="text" maxlength="80" required />
+            </div>
+          </div>
+
+          <div class="field-grid two-col">
+            <div>
+              <label for="cargo">Cargo</label>
+              <input id="cargo" name="cargo" type="text" maxlength="70" required />
+            </div>
+
+            <div>
+              <label for="ciudad">Ciudad</label>
+              <input id="ciudad" name="ciudad" type="text" maxlength="60" required />
+            </div>
+          </div>
+
+          <div class="field-grid two-col">
+            <div>
+              <label for="zona">Barrio o zona</label>
+              <input id="zona" name="zona" type="text" maxlength="60" placeholder="Ej: Centro, Zona 10, Norte..." required />
+            </div>
+
+            <div>
+              <label for="direccion">Dirección</label>
+              <input id="direccion" name="direccion" type="text" maxlength="120" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="notas">Notas</label>
+            <textarea id="notas" name="notas" rows="3" maxlength="220" placeholder="Información adicional del contacto (opcional)"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button id="submitButton" class="btn primary" type="submit">Guardar contacto</button>
+            <button id="cancelEditButton" class="btn ghost" type="button" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="panel list-panel">
+        <div class="list-header">
+          <h2>Listado de contactos</h2>
+          <span id="contactCount" class="chip">0 contactos</span>
+        </div>
+
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Buscar por cualquier dato del contacto..." />
+        </div>
+
+        <ul id="contactList" class="contact-list"></ul>
+
+        <p id="emptyState" class="empty-state" hidden>
+          No hay contactos para mostrar. Agrega el primero desde el formulario.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <!-- SweetAlert2 para alertas modernas -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Script principal de la agenda -->
+  <script src="script.js" defer></script>
+</body>
+</html>

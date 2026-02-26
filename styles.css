@@ -1,0 +1,355 @@
+﻿/*
+  Variables de color del tema claro.
+  Se prioriza legibilidad en texto, contraste en botones y jerarquía visual.
+*/
+:root {
+  --bg-1: #f4efe5;
+  --bg-2: #e6f3ef;
+  --surface: #ffffff;
+  --surface-soft: #f9fcfc;
+  --text: #132225;
+  --text-muted: #586a6e;
+  --line: #d3dfdf;
+  --accent: #0b8e77;
+  --accent-strong: #0a705f;
+  --accent-soft: #e4f6f1;
+  --danger: #b73f3f;
+  --danger-soft: #fdeceb;
+  --info-soft: #eaf2ff;
+  --info-text: #244a86;
+  --shadow: 0 16px 40px rgba(14, 33, 33, 0.14);
+  --radius: 18px;
+}
+
+/*
+  Variables para tema oscuro.
+  Se ajustan tonos para no perder contraste en texto ni botones.
+*/
+body[data-theme="dark"] {
+  --bg-1: #121717;
+  --bg-2: #152024;
+  --surface: #1a2326;
+  --surface-soft: #202c30;
+  --text: #f2f7f8;
+  --text-muted: #b9c8cb;
+  --line: #334347;
+  --accent: #25b89a;
+  --accent-strong: #1d9b83;
+  --accent-soft: #183730;
+  --danger: #ff7e7e;
+  --danger-soft: #4a2323;
+  --info-soft: #233246;
+  --info-text: #b6cff8;
+  --shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+}
+
+/* Reseteo para consistencia en todos los navegadores */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 12%, var(--bg-2), transparent 40%),
+    radial-gradient(circle at 90% 10%, #f9ebdb22, transparent 28%),
+    linear-gradient(130deg, var(--bg-1), #e9f2ff 65%, #e7efff);
+  padding: 28px 16px;
+}
+
+/* Fondo específico del modo oscuro para evitar brillos exagerados */
+body[data-theme="dark"] {
+  background:
+    radial-gradient(circle at 10% 12%, #20343b, transparent 40%),
+    radial-gradient(circle at 86% 8%, #253031, transparent 34%),
+    linear-gradient(130deg, #11181b, #101a1d 66%, #0f171a);
+}
+
+.agenda-app {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+/* Cabecera con distribución flexible para título y botón de tema */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.app-header h1 {
+  margin-top: 6px;
+  font-size: clamp(1.9rem, 2.7vw, 2.7rem);
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 1.15fr) minmax(340px, 1fr);
+  gap: 20px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.panel-title {
+  margin-bottom: 14px;
+}
+
+.panel h2 {
+  font-size: 1.25rem;
+}
+
+.panel-hint {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Formulario en columna; cada bloque agrupa dos campos para orden visual */
+.contact-form {
+  display: grid;
+  gap: 10px;
+}
+
+.field-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
+.search-wrap input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-soft);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus,
+.search-wrap input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(11, 142, 119, 0.18);
+}
+
+.help-text {
+  margin-top: 5px;
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.form-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border: 1px solid #b5dfd5;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+body[data-theme="dark"] .chip {
+  border-color: #2c564d;
+}
+
+.search-wrap {
+  margin-top: 12px;
+}
+
+.contact-list {
+  margin-top: 12px;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+/* Tarjeta de contacto con información principal y secundaria */
+.contact-item {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--surface-soft);
+  display: grid;
+  gap: 8px;
+  animation: showUp 0.2s ease;
+}
+
+@keyframes showUp {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 1.03rem;
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Botones reutilizables para acciones primarias/secundarias */
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s, filter 0.14s, box-shadow 0.14s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.99);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.primary:hover {
+  box-shadow: 0 8px 16px rgba(11, 142, 119, 0.24);
+}
+
+.secondary {
+  background: var(--info-soft);
+  color: var(--info-text);
+}
+
+.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+}
+
+.empty-state {
+  margin-top: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--text-muted);
+  padding: 14px;
+  text-align: center;
+  background: var(--surface-soft);
+}
+
+@media (max-width: 980px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-details {
+    grid-template-columns: 1fr;
+  }
+}
